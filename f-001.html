@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F-001: Sieben False Greens im eigenen Werkzeug — DYAI Fehlerarchiv</title>
+  <meta name="description" content="Fehlmodus F-001: Ein Werkzeug meldet Erfolg für Arbeit, die es nicht getan hat. Befund aus dem DYAI Fehlerarchiv." />
+  <link rel="canonical" href="https://project.dyai.cloud/f-001.html" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://project.dyai.cloud/f-001.html" />
+  <meta property="og:title" content="F-001: Sieben False Greens im eigenen Werkzeug" />
+  <meta property="og:description" content="Ein Werkzeug meldet Erfolg für Arbeit, die es nicht getan hat. Dokumentierte Fehlmode im DYAI Fehlerarchiv." />
+  
+  <link rel="stylesheet" href="stil.css" />
+  <link rel="alternate" type="application/atom+xml" title="DYAI Fehlerarchiv Atom Feed" href="feed.xml" />
+</head>
+<body>
+
+  <!-- Shared SVG Filter Definition -->
+  <svg style="display: none;" aria-hidden="true">
+    <defs>
+      <filter id="grain-filter-f001" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+        <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.22 0" result="grayNoise" />
+        <feComposite operator="in" in2="SourceGraphic" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-container site-header__inner">
+      <a href="index.html" class="brand" aria-label="DYAI Fehlerarchiv Startseite">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">DYAI FEHLERARCHIV<span class="brand__sub">· PROJECT.DYAI.CLOUD</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Archiv</a>
+        <a href="methode.html">Methode</a>
+        <a href="einreichen.html">Einreichen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="fund-layout">
+      <div class="site-container">
+        
+        <!-- 1. Kopf -->
+        <header class="fund-header">
+          <div class="fund-header__top">
+            <span class="fund-number">F-001</span>
+            <span class="fund-family-tag">
+              <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
+                <polygon points="2,11 6,3 12,3 8,11" stroke="#101010" stroke-width="0.8" fill="none" />
+                <circle cx="7" cy="7" r="1.5" fill="#C42E17" />
+              </svg>
+              FORM-FAMILIE B · DIAGONALE
+            </span>
+          </div>
+          <h1 class="fund-title">Sieben False Greens im eigenen Werkzeug</h1>
+          
+          <div class="fund-meta-grid">
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Gefunden am</div>
+              <div class="fund-meta-item__val mono"><time datetime="2026-08-03">2026-08-03</time></div>
+            </div>
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Betroffenes System</div>
+              <div class="fund-meta-item__val">eigenes Analysewerkzeug (Python)</div>
+            </div>
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Klassifikation</div>
+              <div class="fund-meta-item__val">Systemische Fehlmode</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- 2-Spalten: Inhalt & Signet -->
+        <div class="fund-body-grid">
+          
+          <!-- Textspalte (Gliederung unveränderlich) -->
+          <div class="fund-sections">
+            
+            <!-- 3. Was passiert -->
+            <section class="fund-section" aria-labelledby="heading-was-passiert">
+              <h2 class="fund-section__title" id="heading-was-passiert">Was passiert</h2>
+              <div class="fund-section__content">
+                <p>
+                  Ein Werkzeug meldet Erfolg für Arbeit, die es nicht getan hat. Bei einer Vollprüfung des eigenen Bestands fanden sich sieben Stellen dieser Art. Drei davon:
+                </p>
+                <ul>
+                  <li><code>save_markers()</code> meldet erfolgreiches Speichern, ohne zu speichern.</li>
+                  <li><code>generate_drift_heatmap.py</code> erzeugt eine Visualisierung aus 48 von Hand eingetragenen Zahlen und stellt sie dar wie ein Messergebnis.</li>
+                  <li><code>marker_server.py</code> „generiert" Dialoge, ohne ein Modell aufzurufen.</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- 4. Unter welchen Bedingungen -->
+            <section class="fund-section" aria-labelledby="heading-bedingungen">
+              <h2 class="fund-section__title" id="heading-bedingungen">Unter welchen Bedingungen</h2>
+              <div class="fund-section__content">
+                <p>
+                  Werkzeuge, die während der Entwicklung von derselben Person gebaut und geprüft wurden. Der Rückgabewert wird zum Beleg erklärt, obwohl er nur meldet, dass die Funktion bis zum Ende gelaufen ist.
+                </p>
+              </div>
+            </section>
+
+            <!-- 5. Wie man es nachstellt -->
+            <section class="fund-section" aria-labelledby="heading-nachstellen">
+              <h2 class="fund-section__title" id="heading-nachstellen">Wie man es nachstellt</h2>
+              <div class="fund-section__content">
+                <p>
+                  Jede Funktion aufrufen, die Erfolg zurückgibt, und danach den Zielzustand unabhängig prüfen — Datei vorhanden, Inhalt geändert, Anfrage tatsächlich abgesetzt. Wo der Zielzustand nicht geprüft wird, sagt der Rückgabewert nichts.
+                </p>
+              </div>
+            </section>
+
+            <!-- 6. Was daran offen ist (Vollwertiger Abschnitt, sichtbar gewichtet) -->
+            <section class="fund-section fund-section--open" aria-labelledby="heading-offen">
+              <h2 class="fund-section__title" id="heading-offen">Was daran offen ist</h2>
+              <div class="fund-section__content">
+                <p>
+                  Der Fund stammt aus einer einmaligen manuellen Durchsicht, nicht aus einer systematischen Prüfung. Es ist nicht ausgeschlossen, dass weitere Stellen existieren. Es gibt keine Messung, wie häufig dieses Muster in fremden Beständen auftritt.
+                </p>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- 2. Signet (Plakatkomposition Familie B) -->
+          <aside class="fund-signet-box" aria-label="Signet zur Fehlmode F-001">
+            <div class="fund-signet-box__top">
+              <span class="micro-label">SIGNET · FIG. 01</span>
+              <span class="micro-label micro-label--zinnober">FAMILIE B</span>
+            </div>
+            
+            <div class="fund-signet-box__svg-wrapper">
+              <!-- Inline SVG Signet for F-001: 7 marks on inclined axis (3 filled, 4 outlined) -->
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagramm mit geneigter Achse und 7 Marken: 3 dokumentierte Stellen gefüllt, 4 als Umriss">
+                <!-- Background dot matrix -->
+                <g fill="#5A6169" opacity="0.35">
+                  <circle cx="40" cy="40" r="1" />
+                  <circle cx="55" cy="40" r="1" />
+                  <circle cx="70" cy="40" r="1" />
+                  <circle cx="40" cy="55" r="1" />
+                  <circle cx="55" cy="55" r="1" />
+                  <circle cx="70" cy="55" r="1" />
+                  <circle cx="40" cy="70" r="1" />
+                  <circle cx="55" cy="70" r="1" />
+                  <circle cx="70" cy="70" r="1" />
+                </g>
+
+                <!-- 45-degree guide line -->
+                <line x1="30" y1="270" x2="270" y2="30" stroke="#101010" stroke-width="0.5" stroke-dasharray="2 3" />
+                
+                <!-- Grainy Parallelogram Base (Family B) -->
+                <polygon points="50,220 140,70 210,70 120,220" fill="#E4E0CE" filter="url(#grain-filter-f001)" />
+
+                <!-- Zinnober Accent Parallelogram overlapping with mix-blend-mode multiply -->
+                <polygon points="90,190 160,80 230,80 160,190" fill="#C42E17" style="mix-blend-mode: multiply; opacity: 0.88;" />
+
+                <!-- Inclined Main Measurement Axis (Family B) -->
+                <line x1="45" y1="245" x2="235" y2="55" stroke="#101010" stroke-width="0.75" />
+
+                <!-- 45° Knicklinie at axis origin -->
+                <polyline points="25,245 45,245 45,225" stroke="#101010" stroke-width="0.75" fill="none" />
+
+                <!-- 7 marks along the inclined axis: 3 filled (documented), 4 outlined (unverified) -->
+                <!-- Point 1 (Filled - documented) -->
+                <line x1="65" y1="229" x2="73" y2="221" stroke="#101010" stroke-width="0.75" />
+                <circle cx="69" cy="225" r="4.5" fill="#101010" />
+
+                <!-- Point 2 (Filled - documented) -->
+                <line x1="91" y1="203" x2="99" y2="195" stroke="#101010" stroke-width="0.75" />
+                <circle cx="95" cy="199" r="4.5" fill="#101010" />
+
+                <!-- Point 3 (Filled - documented) -->
+                <line x1="117" y1="177" x2="125" y2="169" stroke="#101010" stroke-width="0.75" />
+                <circle cx="121" cy="173" r="4.5" fill="#101010" />
+
+                <!-- Point 4 (Outlined) -->
+                <line x1="143" y1="151" x2="151" y2="143" stroke="#101010" stroke-width="0.75" />
+                <circle cx="147" cy="147" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+
+                <!-- Point 5 (Outlined) -->
+                <line x1="169" y1="125" x2="177" y2="117" stroke="#101010" stroke-width="0.75" />
+                <circle cx="173" cy="121" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+
+                <!-- Point 6 (Outlined) -->
+                <line x1="195" y1="99" x2="203" y2="91" stroke="#101010" stroke-width="0.75" />
+                <circle cx="199" cy="95" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+
+                <!-- Point 7 (Outlined) -->
+                <line x1="221" y1="73" x2="229" y2="65" stroke="#101010" stroke-width="0.75" />
+                <circle cx="225" cy="69" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+
+                <!-- Single isolated highlight point in zinnober -->
+                <circle cx="250" cy="220" r="3" fill="#C42E17" />
+                
+                <!-- Tiny Letterspaced Grotesk Micro-Label & Index Number -->
+                <text x="35" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="8" font-weight="600" fill="#14161A" letter-spacing="0.16em">7 STELLEN · 3 DOKUMENTIERT</text>
+                <text x="250" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C42E17" letter-spacing="0.08em">01</text>
+              </svg>
+            </div>
+
+            <div class="fund-signet-box__caption">
+              <span class="micro-label">FIG. B-01 · 7 STELLEN / 3 DOK.</span>
+              <span class="micro-label mono-num">F-001</span>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- 7. Fuß -->
+        <footer class="fund-footer-nav">
+          <a href="index.html" class="fund-footer-nav__back">
+            <span aria-hidden="true">←</span> Zurück zum Archiv
+          </a>
+          <div class="fund-footer-nav__status">
+            Stand des Eintrags: <time datetime="2026-08-03">2026-08-03</time>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="site-container site-footer__inner">
+      <div>
+        DYAI — Design Your Augmented Intelligence · Geführt von Benjamin Poersch
+      </div>
+      <div class="site-footer__links">
+        <a href="https://ben.poersch.online" target="_blank" rel="noopener noreferrer">Zur Person (ben.poersch.online)</a>
+        <span>·</span>
+        <a href="impressum.html">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

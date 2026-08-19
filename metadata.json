@@ -1,0 +1,6 @@
+{
+  "name": "DYAI Fehlerarchiv",
+  "description": "Öffentliches, nummeriertes Verzeichnis von Fehlmoden in KI-Systemen — geführt von Benjamin Poersch unter der Marke DYAI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

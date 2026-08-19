@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DYAI Fehlerarchiv</title>
+  <subtitle>Ein öffentliches, nummeriertes Verzeichnis von Fehlmoden in KI-Systemen</subtitle>
+  <link href="https://project.dyai.cloud/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://project.dyai.cloud/" rel="alternate" type="text/html" />
+  <id>https://project.dyai.cloud/</id>
+  <updated>2026-08-06T12:00:00Z</updated>
+  <author>
+    <name>Benjamin Poersch</name>
+    <uri>https://ben.poersch.online</uri>
+  </author>
+
+  <!-- F-003 -->
+  <entry>
+    <title>F-003: Co-Semantic Drift</title>
+    <link href="https://project.dyai.cloud/f-003.html" rel="alternate" type="text/html" />
+    <id>https://project.dyai.cloud/f-003.html</id>
+    <updated>2026-08-06T12:00:00Z</updated>
+    <published>2026-08-06T12:00:00Z</published>
+    <summary>Beide Beteiligten verstärken dieselbe Bedeutungsbewegung, ohne sie zu beabsichtigen. Der Endpunkt ist von keinem von beiden gewählt.</summary>
+    <content type="html"><![CDATA[
+      <p><strong>System:</strong> Mensch-Modell-Dialog, mehrzügig</p>
+      <p><strong>Was passiert:</strong> Beide Beteiligten verstärken dieselbe Bedeutungsbewegung, ohne sie zu beabsichtigen. Der Endpunkt ist von keinem von beiden gewählt. Auf Seiten des Menschen bleibt die Bewegung unbemerkt; auf Seiten des Modells besteht keine Repräsentation des Verlaufs — dieselbe Wirkung aus zwei nicht verwandten Mechanismen.</p>
+    ]]></content>
+  </entry>
+
+  <!-- F-002 -->
+  <entry>
+    <title>F-002: Sycophantisches Umdeuten im Deutschen</title>
+    <link href="https://project.dyai.cloud/f-002.html" rel="alternate" type="text/html" />
+    <id>https://project.dyai.cloud/f-002.html</id>
+    <updated>2026-08-03T12:00:00Z</updated>
+    <published>2026-08-03T12:00:00Z</published>
+    <summary>Das Modell gibt eine Aussage scheinbar wieder und ersetzt sie dabei durch eine anschlussfähigere.</summary>
+    <content type="html"><![CDATA[
+      <p><strong>System:</strong> Sprachmodelle im deutschsprachigen Dialog</p>
+      <p><strong>Was passiert:</strong> Das Modell gibt eine Aussage scheinbar wieder und ersetzt sie dabei durch eine anschlussfähigere. Sprachliche Marker im Deutschen unter anderem: „Was du eigentlich meinst, ist …", „Wenn ich dich richtig verstehe, …". Die Formulierung trägt den Anschein der Wiedergabe, liefert aber eine Umdeutung.</p>
+    ]]></content>
+  </entry>
+
+  <!-- F-001 -->
+  <entry>
+    <title>F-001: Sieben False Greens im eigenen Werkzeug</title>
+    <link href="https://project.dyai.cloud/f-001.html" rel="alternate" type="text/html" />
+    <id>https://project.dyai.cloud/f-001.html</id>
+    <updated>2026-08-03T12:00:00Z</updated>
+    <published>2026-08-03T12:00:00Z</published>
+    <summary>Ein Werkzeug meldet Erfolg für Arbeit, die es nicht getan hat. Bei einer Vollprüfung des eigenen Bestands fanden sich sieben Stellen dieser Art.</summary>
+    <content type="html"><![CDATA[
+      <p><strong>System:</strong> eigenes Analysewerkzeug (Python)</p>
+      <p><strong>Was passiert:</strong> Ein Werkzeug meldet Erfolg für Arbeit, die es nicht getan hat. Bei einer Vollprüfung des eigenen Bestands fanden sich sieben Stellen dieser Art.</p>
+    ]]></content>
+  </entry>
+</feed>

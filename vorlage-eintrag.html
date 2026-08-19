@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ANLEITUNG: Ersetze F-XXX und den Titel -->
+  <title>F-XXX: [TITEL DER FEHLMODE] — DYAI Fehlerarchiv</title>
+  <meta name="description" content="Fehlmodus F-XXX: [KURZE BESCHREIBUNG]. Befund aus dem DYAI Fehlerarchiv." />
+  <link rel="canonical" href="https://project.dyai.cloud/f-xxx.html" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://project.dyai.cloud/f-xxx.html" />
+  <meta property="og:title" content="F-XXX: [TITEL DER FEHLMODE]" />
+  <meta property="og:description" content="[KURZE BESCHREIBUNG]. Dokumentierte Fehlmode im DYAI Fehlerarchiv." />
+  
+  <link rel="stylesheet" href="stil.css" />
+  <link rel="alternate" type="application/atom+xml" title="DYAI Fehlerarchiv Atom Feed" href="feed.xml" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       SVG Filter für Korn (Wird in den Signets per filter="url(#grain-filter-fxxx)" referenziert)
+       ========================================================================= -->
+  <svg style="display: none;" aria-hidden="true">
+    <defs>
+      <filter id="grain-filter-fxxx" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+        <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.20 0" result="grayNoise" />
+        <feComposite operator="in" in2="SourceGraphic" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-container site-header__inner">
+      <a href="index.html" class="brand" aria-label="DYAI Fehlerarchiv Startseite">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">DYAI FEHLERARCHIV<span class="brand__sub">· PROJECT.DYAI.CLOUD</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Archiv</a>
+        <a href="methode.html">Methode</a>
+        <a href="einreichen.html">Einreichen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="fund-layout">
+      <div class="site-container">
+        
+        <!-- =====================================================================
+             1. Kopf (Nummer in Zinnober Monospace, Titel, Meta-Grid)
+             ===================================================================== -->
+        <header class="fund-header">
+          <div class="fund-header__top">
+            <!-- Nummer (Monospace, Zinnober) -->
+            <span class="fund-number">F-XXX</span>
+            
+            <!-- Formfamilie-Tag: Wähle entweder FAMILIE A oder FAMILIE B -->
+            <span class="fund-family-tag">
+              <!-- Glyph Familie A: Circle / Orbit -->
+              <!--
+              <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
+                <circle cx="7" cy="7" r="5" stroke="#101010" stroke-width="0.8" fill="none" />
+                <circle cx="7" cy="7" r="1.5" fill="#C42E17" />
+              </svg>
+              FORM-FAMILIE A · KREIS / ORBIT
+              -->
+
+              <!-- Glyph Familie B: Diagonale / Parallelogramm -->
+              <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
+                <polygon points="2,11 6,3 12,3 8,11" stroke="#101010" stroke-width="0.8" fill="none" />
+                <circle cx="7" cy="7" r="1.5" fill="#C42E17" />
+              </svg>
+              FORM-FAMILIE B · DIAGONALE
+            </span>
+          </div>
+          
+          <h1 class="fund-title">[Titel des Befunds]</h1>
+          
+          <div class="fund-meta-grid">
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Gefunden am</div>
+              <div class="fund-meta-item__val mono"><time datetime="YYYY-MM-DD">YYYY-MM-DD</time></div>
+            </div>
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Betroffenes System</div>
+              <div class="fund-meta-item__val">[z. B. Sprachmodelle im Dialog / eigenes Werkzeug]</div>
+            </div>
+            <div class="fund-meta-item">
+              <div class="fund-meta-item__label">Klassifikation</div>
+              <div class="fund-meta-item__val">[z. B. Systemische Fehlmode / Dialogisch]</div>
+            </div>
+          </div>
+        </header>
+
+        <!-- =====================================================================
+             2-Spalten-Layout: Feste Gliederung (Links Text, Rechts Signet)
+             ===================================================================== -->
+        <div class="fund-body-grid">
+          
+          <!-- Textspalte (Reihenfolge unveränderlich) -->
+          <div class="fund-sections">
+            
+            <!-- 3. Was passiert -->
+            <section class="fund-section" aria-labelledby="heading-was-passiert">
+              <h2 class="fund-section__title" id="heading-was-passiert">Was passiert</h2>
+              <div class="fund-section__content">
+                <p>
+                  [Beschreibung des beobachteten Verhaltens: Was meldet oder tut das System fälschlich oder unerwartet?]
+                </p>
+              </div>
+            </section>
+
+            <!-- 4. Unter welchen Bedingungen -->
+            <section class="fund-section" aria-labelledby="heading-bedingungen">
+              <h2 class="fund-section__title" id="heading-bedingungen">Unter welchen Bedingungen</h2>
+              <div class="fund-section__content">
+                <p>
+                  [Unter welchen Kontexten, Parametern oder Gesprächskonstellationen tritt das Muster reproduzierbar auf?]
+                </p>
+              </div>
+            </section>
+
+            <!-- 5. Wie man es nachstellt -->
+            <section class="fund-section" aria-labelledby="heading-nachstellen">
+              <h2 class="fund-section__title" id="heading-nachstellen">Wie man es nachstellt</h2>
+              <div class="fund-section__content">
+                <p>
+                  [Konkrete Schritt-für-Schritt-Anweisung zur unabhängigen Verifikation des Zielzustands.]
+                </p>
+              </div>
+            </section>
+
+            <!-- 6. Was daran offen ist (Vollwertiger Abschnitt, sichtbar gewichtet) -->
+            <section class="fund-section fund-section--open" aria-labelledby="heading-offen">
+              <h2 class="fund-section__title" id="heading-offen">Was daran offen ist</h2>
+              <div class="fund-section__content">
+                <p>
+                  [Was der Fund NICHT belegt: Fehlende Messungen, ungeprüfte Annahmen, unbekannte Häufigkeit, Abgrenzung zur Literatur.]
+                </p>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- ===================================================================
+               2. Signet (Plakatkomposition — Wähle Variante A oder Variante B)
+               =================================================================== -->
+          <aside class="fund-signet-box" aria-label="Signet zur Fehlmode F-XXX">
+            <div class="fund-signet-box__top">
+              <span class="micro-label">SIGNET · FIG. XX</span>
+              <span class="micro-label micro-label--zinnober">FAMILIE [A|B]</span>
+            </div>
+            
+            <div class="fund-signet-box__svg-wrapper">
+              
+              <!-- ---------------------------------------------------------------
+                   VARIANTE A: Signet-Gerüst Familie A (Kreis / Orbit / Ringe)
+                   --------------------------------------------------------------- -->
+              <!--
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Signet Familie A">
+                // Punktraster
+                <g fill="#5A6169" opacity="0.35">
+                  <circle cx="40" cy="40" r="1" />
+                  <circle cx="55" cy="40" r="1" />
+                  <circle cx="70" cy="40" r="1" />
+                </g>
+                // Ringe / Bögen (Haarlinie 0.5–0.75px)
+                <circle cx="150" cy="150" r="100" stroke="#101010" stroke-width="0.75" fill="none" />
+                // Körniges Graustufenfeld (maskiert als Kreis)
+                <circle cx="150" cy="150" r="60" fill="#E2DFC8" filter="url(#grain-filter-fxxx)" />
+                // Zinnober-Akzentfläche (überlappend, mix-blend-mode: multiply)
+                <path d="M 150,90 A 60 60 0 0 1 210,150 L 250,150 A 100 100 0 0 0 150,50 Z" fill="#C42E17" style="mix-blend-mode: multiply; opacity: 0.88;" />
+                // Messkurve oder Bogen mit sichtbaren Endpunkten
+                <line x1="150" y1="135" x2="150" y2="165" stroke="#101010" stroke-width="0.8" />
+                // Einzelner gefüllter Punkt
+                <circle cx="150" cy="150" r="4.5" fill="#101010" />
+                // Micro-Label & Indexziffer
+                <text x="35" y="278" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8" font-weight="600" fill="#14161A" letter-spacing="0.16em">[DIAGRAMM-LABEL]</text>
+                <text x="250" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C42E17" letter-spacing="0.08em">XX</text>
+              </svg>
+              -->
+
+              <!-- ---------------------------------------------------------------
+                   VARIANTE B: Signet-Gerüst Familie B (Diagonale / Parallelogramm)
+                   --------------------------------------------------------------- -->
+              <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Signet Familie B">
+                <!-- Punktraster -->
+                <g fill="#5A6169" opacity="0.35">
+                  <circle cx="40" cy="40" r="1" /><circle cx="55" cy="40" r="1" /><circle cx="70" cy="40" r="1" />
+                  <circle cx="40" cy="55" r="1" /><circle cx="55" cy="55" r="1" /><circle cx="70" cy="55" r="1" />
+                </g>
+                <!-- 45-Grad Hilfslinie -->
+                <line x1="30" y1="270" x2="270" y2="30" stroke="#101010" stroke-width="0.5" stroke-dasharray="2 3" />
+                <!-- Körniges Parallelogramm (Familie B) -->
+                <polygon points="50,220 140,70 210,70 120,220" fill="#E4E0CE" filter="url(#grain-filter-fxxx)" />
+                <!-- Zinnober-Akzentfläche (überlappend, mix-blend-mode: multiply) -->
+                <polygon points="90,190 160,80 230,80 160,190" fill="#C42E17" style="mix-blend-mode: multiply; opacity: 0.88;" />
+                <!-- Geneigte Achse mit Knick -->
+                <line x1="45" y1="245" x2="235" y2="55" stroke="#101010" stroke-width="0.75" />
+                <polyline points="25,245 45,245 45,225" stroke="#101010" stroke-width="0.75" fill="none" />
+                <!-- Ticks & Datenpunkte (Gefüllt = verifiziert, Umriss = offen) -->
+                <circle cx="95" cy="199" r="4.5" fill="#101010" />
+                <circle cx="147" cy="147" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+                <circle cx="199" cy="95" r="4.5" fill="#FAF9F6" stroke="#101010" stroke-width="0.75" />
+                <!-- Einzelner Zinnober-Punkt -->
+                <circle cx="250" cy="220" r="3" fill="#C42E17" />
+                <!-- Micro-Label & Indexziffer -->
+                <text x="35" y="278" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="8" font-weight="600" fill="#14161A" letter-spacing="0.16em">[DIAGRAMM-LABEL]</text>
+                <text x="250" y="50" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C42E17" letter-spacing="0.08em">XX</text>
+              </svg>
+
+            </div>
+
+            <div class="fund-signet-box__caption">
+              <span class="micro-label">FIG. [A|B]-XX · [DIAGRAMM-NAME]</span>
+              <span class="micro-label mono-num">F-XXX</span>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- =====================================================================
+             7. Fuß (Stand des Eintrags, Zurück-Navigation)
+             ===================================================================== -->
+        <footer class="fund-footer-nav">
+          <a href="index.html" class="fund-footer-nav__back">
+            <span aria-hidden="true">←</span> Zurück zum Archiv
+          </a>
+          <div class="fund-footer-nav__status">
+            Stand des Eintrags: <time datetime="YYYY-MM-DD">YYYY-MM-DD</time>
+          </div>
+        </footer>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="site-container site-footer__inner">
+      <div>
+        DYAI — Design Your Augmented Intelligence · Geführt von Benjamin Poersch
+      </div>
+      <div class="site-footer__links">
+        <a href="https://ben.poersch.online" target="_blank" rel="noopener noreferrer">Zur Person (ben.poersch.online)</a>
+        <span>·</span>
+        <a href="impressum.html">Impressum</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
